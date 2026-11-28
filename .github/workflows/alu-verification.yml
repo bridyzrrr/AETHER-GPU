@@ -1,0 +1,44 @@
+name: RTL Verification
+
+on:
+  push:
+    paths:
+      - "rtl/**"
+      - "verification/**"
+      - ".github/workflows/alu-verification.yml"
+  pull_request:
+    paths:
+      - "rtl/**"
+      - "verification/**"
+      - ".github/workflows/alu-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  alu-verification:
+    name: AETHER ALU Lane — Verilator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes verilator
+
+      - name: Report tool version
+        run: verilator --version
+
+      - name: Build ALU testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_dir \
+            --top-module tb_aether_alu_lane \
+            rtl/aether_alu_lane.sv \
+            verification/tb_aether_alu_lane.sv
+
+      - name: Run ALU testbench
+        run: ./obj_dir/Vtb_aether_alu_lane
