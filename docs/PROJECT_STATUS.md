@@ -331,7 +331,7 @@ Repository files:
 
 The initial register file contains 32 logical 32-bit registers, two asynchronous read ports, and one synchronous write port. Register x0 is hardwired to zero and ignores writes. The initial implementation clears writable registers on synchronous active-low reset.
 
-**Evidence status:** RTL, testbench, and specification are committed. The expanded GitHub Actions workflow now includes a dedicated build and run step for this testbench. The latest workflow run is still in progress; this block must not be marked verified until that run completes successfully.
+**Evidence status:** RTL, testbench, and specification are committed. The dedicated Verilator build and run step passed in GitHub Actions run 46167579509.
 
 ## 18. RTL Verification Automation
 
@@ -352,3 +352,38 @@ The ALU and registered execution stage have passed in a previous completed workf
 4. Add program-counter and instruction-fetch research blocks only after the instruction format is stable.
 5. Add lint, synthesis, and reproducible reports before physical-design claims.
 6. Establish a separate transistor-level SKY130 workflow with official PDK models.
+
+
+## 20. AETHER Instruction Decoder v0.1
+
+Repository files:
+- `rtl/aether_instruction_decoder.sv`
+- `verification/tb_aether_instruction_decoder.sv`
+- `docs/architecture/INSTRUCTION_ENCODING_V0_1.md`
+
+An experimental fixed-width 32-bit register-register ALU instruction format has been documented. The decoder recognizes the initial ALU function codes, extracts rd/rs1/rs2, rejects unsupported major opcodes, rejects nonzero reserved bits, and suppresses writes to x0.
+
+**Evidence status:** RTL and directed testbench passed in GitHub Actions run 46167674496. The instruction encoding remains a draft and is not a finalized ISA.
+
+## 21. AETHER Minimal Integer Datapath v0.1
+
+Repository files:
+- `rtl/aether_integer_datapath.sv`
+- `verification/tb_aether_integer_datapath.sv`
+- `docs/architecture/INTEGER_DATAPATH_V0_1.md`
+
+The first integrated path connects instruction decode, two register-file read ports, the ALU, and synchronous register writeback. A dedicated debug write port is included for early bring-up and verification and currently has priority over architectural writeback.
+
+**Evidence status:** RTL, testbench, and specification are committed. The integrated testbench has been added to GitHub Actions; run 46167787768 is the latest workflow and must complete successfully before this block is marked verified.
+
+## 22. Current RTL Verification Matrix
+
+| Block | RTL | Directed Verilator CI |
+|---|---|---|
+| ALU Lane | Implemented | Passed |
+| Registered Execution Stage | Implemented | Passed |
+| Register File | Implemented | Passed |
+| Instruction Decoder | Implemented | Passed |
+| Minimal Integer Datapath | Implemented | Pending latest CI run |
+
+Latest integrated workflow: https://github.com/bridyzrrr/AETHER-GPU/actions/runs/46167787768
