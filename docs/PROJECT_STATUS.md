@@ -124,7 +124,7 @@ The ALU defines:
 
 The testbench includes directed functional checks for the operations and invalid inputs.
 
-**Current evidence status:** RTL and testbench files exist. Simulation has not yet been recorded as passing.
+**Current evidence status:** RTL and directed testbench passed in GitHub Actions with Verilator. See the RTL Verification workflow history.
 
 ## 8. Previous Exploratory Simulations
 
@@ -233,9 +233,9 @@ Tool versions and actual execution results must be recorded as the workflow is e
 | Hybrid SIMD/SIMT decision | Selected |
 | High-level GPU architecture | Proposed |
 | ALU microarchitecture | Documented |
-| ALU RTL | Implemented as RTL source |
-| ALU testbench | Present; simulation pending |
-| CMOS inverter | Proposed; not yet verified in repository |
+| ALU RTL | Implemented; directed simulation passed |
+| ALU testbench | Passed in GitHub Actions / Verilator |
+| CMOS inverter | Proposed; repository artifact and official-model verification pending |
 | SKY130 PDK installation | Not verified |
 | SKY130 synthesis | Not started |
 | Physical floorplan | Not started |
@@ -255,7 +255,7 @@ Repository files:
 
 The stage uses an active-low synchronous reset, samples one operation per rising clock edge, and registers the ALU result and status outputs. It has no stall, flush, backpressure, instruction decode, or architectural register file.
 
-**Evidence status:** Source and directed testbench are committed. Automated simulation status is tracked by GitHub Actions and must be checked before marking this block verified.
+**Evidence status:** RTL and directed testbench passed in GitHub Actions with Verilator (run 46167321337). The block is verified at RTL simulation level; synthesis and hardware testing remain pending.
 
 ## 15. Next Development Milestones
 
@@ -320,3 +320,35 @@ No result may be promoted to a higher evidence level without supporting artifact
 **AETHER-GPU — Independent GPU Architecture & Hardware Research**
 
 **Current focus:** Verify the existing ALU and establish the first reproducible SKY130 transistor-to-layout workflow.
+
+
+## 17. AETHER Register File v0.1
+
+Repository files:
+- `rtl/aether_register_file.sv`
+- `verification/tb_aether_register_file.sv`
+- `docs/architecture/REGISTER_FILE_V0_1.md`
+
+The initial register file contains 32 logical 32-bit registers, two asynchronous read ports, and one synchronous write port. Register x0 is hardwired to zero and ignores writes. The initial implementation clears writable registers on synchronous active-low reset.
+
+**Evidence status:** RTL, testbench, and specification are committed. The expanded GitHub Actions workflow now includes a dedicated build and run step for this testbench. The latest workflow run is still in progress; this block must not be marked verified until that run completes successfully.
+
+## 18. RTL Verification Automation
+
+The GitHub Actions workflow `.github/workflows/alu-verification.yml` now runs three self-checking Verilator testbenches:
+1. AETHER ALU Lane.
+2. AETHER Registered Execution Stage.
+3. AETHER Register File.
+
+Latest run: https://github.com/bridyzrrr/AETHER-GPU/actions/runs/46167579509
+
+The ALU and registered execution stage have passed in a previous completed workflow run. Register File verification is pending the latest run.
+
+## 19. Updated Engineering Priorities
+
+1. Complete and record the Register File CI result.
+2. Specify the initial instruction encoding and decode/control contract.
+3. Integrate a minimal register-read → ALU → writeback datapath.
+4. Add program-counter and instruction-fetch research blocks only after the instruction format is stable.
+5. Add lint, synthesis, and reproducible reports before physical-design claims.
+6. Establish a separate transistor-level SKY130 workflow with official PDK models.
