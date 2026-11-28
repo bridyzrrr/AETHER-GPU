@@ -90,3 +90,15 @@ jobs:
 
       - name: Run integrated integer-datapath testbench
         run: ./obj_datapath_dir/Vtb_aether_integer_datapath
+
+      - name: Build four-lane SIMD ALU testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_simd4_dir \
+            --top-module tb_aether_simd4_alu \
+            rtl/aether_alu_lane.sv \
+            rtl/aether_simd4_alu.sv \
+            verification/tb_aether_simd4_alu.sv
+
+      - name: Run four-lane SIMD ALU testbench
+        run: ./obj_simd4_dir/Vtb_aether_simd4_alu
