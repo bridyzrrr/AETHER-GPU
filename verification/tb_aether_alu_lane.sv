@@ -61,6 +61,7 @@ module tb_aether_alu_lane;
         operand_b = 32'h0;
         #1;
 
+        // Basic operation coverage.
         check_result(OP_ADD,  32'd7,          32'd5,          32'd12);
         check_result(OP_SUB,  32'd7,          32'd5,          32'd2);
         check_result(OP_AND,  32'hF0F0_00FF,  32'h0FF0_F00F,  32'h00F0_000F);
@@ -72,6 +73,23 @@ module tb_aether_alu_lane;
         check_result(OP_SLT,  32'hFFFF_FFFF,  32'd1,          32'd1);
         check_result(OP_SLTU, 32'hFFFF_FFFF,  32'd1,          32'd0);
 
+        // Arithmetic boundary behavior: 32-bit wraparound.
+        check_result(OP_ADD, 32'hFFFF_FFFF, 32'd1, 32'h0000_0000);
+        check_result(OP_SUB, 32'h0000_0000, 32'd1, 32'hFFFF_FFFF);
+
+        // Shift boundaries and the five-bit shift-amount rule.
+        check_result(OP_SLL, 32'h0000_0001, 32'd0, 32'h0000_0001);
+        check_result(OP_SLL, 32'h0000_0001, 32'd31, 32'h8000_0000);
+        check_result(OP_SRL, 32'h8000_0000, 32'd31, 32'h0000_0001);
+        check_result(OP_SLL, 32'h0000_0001, 32'd32, 32'h0000_0001);
+
+        // Signed comparison and arithmetic-shift boundaries.
+        check_result(OP_SRA, 32'h8000_0000, 32'd31, 32'hFFFF_FFFF);
+        check_result(OP_SLT, 32'h8000_0000, 32'h7FFF_FFFF, 32'd1);
+        check_result(OP_SLT, 32'h7FFF_FFFF, 32'h8000_0000, 32'd0);
+        check_result(OP_SLTU, 32'h0000_0001, 32'hFFFF_FFFF, 32'd1);
+        check_result(OP_SLTU, 32'hFFFF_FFFF, 32'h0000_0001, 32'd0);
+
         // Unsupported opcode must be rejected.
         valid  = 1'b1;
         opcode = 4'hF;
@@ -81,10 +99,10 @@ module tb_aether_alu_lane;
             $fatal(1);
         end
 
-        // Invalid input must not advertise a valid result.
+        // Invalid input must not advertise a valid result or illegal opcode.
         valid = 1'b0;
         #1;
-        if (result_valid !== 1'b0 || illegal_op !== 1'b0) begin
+        if (result_valid !== 1'b0 || illegal_op !== 1'b0 || result !== 32'h0) begin
             $display("FAIL: invalid-cycle handling");
             $fatal(1);
         end
