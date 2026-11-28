@@ -244,7 +244,20 @@ Tool versions and actual execution results must be recorded as the workflow is e
 | Custom graphics card PCB | Research only |
 | Working graphics card | Not built |
 
-## 14. Next Development Milestones
+## 14. Registered Execution Stage v0.1
+
+The next RTL block is a single-issue, one-operation-per-cycle registered wrapper around the combinational ALU.
+
+Repository files:
+- `rtl/aether_execution_stage.sv`
+- `verification/tb_aether_execution_stage.sv`
+- `docs/architecture/EXECUTION_STAGE_V0_1.md`
+
+The stage uses an active-low synchronous reset, samples one operation per rising clock edge, and registers the ALU result and status outputs. It has no stall, flush, backpressure, instruction decode, or architectural register file.
+
+**Evidence status:** Source and directed testbench are committed. Automated simulation status is tracked by GitHub Actions and must be checked before marking this block verified.
+
+## 15. Next Development Milestones
 
 ### Milestone 1 — Verify Existing ALU
 
@@ -287,7 +300,7 @@ Tool versions and actual execution results must be recorded as the workflow is e
 - Develop a separate experimental board.
 - Research the eventual custom graphics board.
 
-## 15. Engineering Evidence Policy
+## 16. Engineering Evidence Policy
 
 Every result must be classified correctly:
 
