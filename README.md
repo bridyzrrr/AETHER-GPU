@@ -2,83 +2,84 @@
 
 **Independent GPU Architecture & Hardware Research**
 
-AETHER-GPU is an independent, research-oriented graphics processor architecture. The project combines original RTL and architecture work with commercially available prototyping platforms.
+AETHER-GPU is an independent research project exploring an original graphics-processor architecture, RTL implementation, verification, and a long-term path toward FPGA and ASIC prototyping.
 
-## Current milestone
+The project is not a working GPU. Its current work is a small integer execution datapath used to establish sound hardware-design and verification practices before moving toward parallel execution, memory systems, and graphics-specific hardware.
 
-**AETHER ALU Lane v0.1** is the first RTL component. It is a combinational 32-bit integer arithmetic and logic unit with a self-checking SystemVerilog testbench.
+## Current verified RTL blocks
 
-This milestone is deliberately small. It validates an instruction-to-result datapath before adding registers, issue logic, parallel lanes, memory, or graphics functionality.
+The following blocks have passed directed self-checking simulation in GitHub Actions using Verilator:
 
-## Repository status
+| Block | Description | Evidence |
+|---|---|---|
+| AETHER ALU Lane v0.1 | Combinational 32-bit integer ALU | CI passed |
+| Registered Execution Stage v0.1 | Synchronous one-operation result stage | CI passed |
+| Register File v0.1 | 32 x 32-bit, 2 read ports, 1 write port; x0 hardwired zero | CI passed |
+| Instruction Decoder v0.1 | Draft 32-bit register-register ALU decoder | CI passed |
 
-| Area | Status |
-|---|---|
-| Architecture goals | Initial definition |
-| AETHER ALU Lane v0.1 | RTL drafted; simulation not yet run |
-| Self-checking testbench | Included; simulation not yet run |
-| FPGA implementation | Not started |
-| Graphics pipeline | Not started |
-| Custom ASIC | Research only |
+The integrated Minimal Integer Datapath v0.1 connects the decoder, register file, and ALU. Its testbench is now included in CI and is awaiting the latest workflow result.
 
-Do not describe this project as a working GPU yet. Keep theoretical targets, simulated results, FPGA measurements, and silicon measurements clearly separated.
+**Latest verification workflow:**  
+https://github.com/bridyzrrr/AETHER-GPU/actions
+
+A passed directed simulation is evidence of the tested behavior only. It is not proof of complete functional correctness, synthesis quality, timing closure, FPGA operation, or silicon behavior.
+
+## Architecture documents
+
+- [ALU Lane v0.1](docs/architecture/ALU_LANE_V0_1.md)
+- [Registered Execution Stage v0.1](docs/architecture/EXECUTION_STAGE_V0_1.md)
+- [Register File v0.1](docs/architecture/REGISTER_FILE_V0_1.md)
+- [Instruction Encoding v0.1 — experimental draft](docs/architecture/INSTRUCTION_ENCODING_V0_1.md)
+- [Minimal Integer Datapath v0.1](docs/architecture/INTEGER_DATAPATH_V0_1.md)
+- [Project status and engineering evidence](docs/PROJECT_STATUS.md)
+
+## Repository layout
+
+- `rtl/` — synthesizable SystemVerilog design sources.
+- `verification/` — self-checking testbenches.
+- `docs/architecture/` — architecture and interface specifications.
+- `.github/workflows/` — reproducible automated verification.
+
+## Run a testbench locally
+
+Install Verilator with timing support, then run the ALU testbench from the repository root:
+
+```bash
+verilator --binary --timing -Wall --Wno-fatal \
+  --Mdir obj_dir \
+  --top-module tb_aether_alu_lane \
+  rtl/aether_alu_lane.sv \
+  verification/tb_aether_alu_lane.sv
+
+./obj_dir/Vtb_aether_alu_lane
+```
+
+The GitHub Actions workflow contains the build and run commands for all current testbenches.
 
 ## Project principles
 
-- Original architecture and independently written RTL.
-- Learn from public architectural concepts without copying proprietary implementations.
+- Develop original architecture and independently authored RTL.
+- Use public technical knowledge without copying proprietary designs.
+- Specify interfaces and behavior before integrating blocks.
 - Verify each component before scaling it.
-- Record assumptions, limitations, test results, and design changes.
+- Keep proposed targets separate from measured results.
+- Preserve reproducible commands, logs, and reports.
 - Prefer open tools and reproducible workflows where practical.
 
 ## Initial toolchain
 
-- SystemVerilog for RTL.
-- Verilator for simulation and linting.
-- Yosys for synthesis experiments where the selected FPGA/ASIC flow supports the required RTL subset.
-- Git for version control.
-
-Official documentation:
-- Verilator: https://verilator.org/guide/latest/
-- Yosys: https://yosyshq.readthedocs.io/
-
-## Run the ALU testbench
-
-From the repository root, with Verilator installed:
-
-```bash
-verilator --binary --timing -Wall --top-module tb_aether_alu_lane rtl/aether_alu_lane.sv verification/tb_aether_alu_lane.sv
-```
-
-On Linux/macOS:
-
-```bash
-./obj_dir/Vtb_aether_alu_lane
-```
-
-On Windows PowerShell:
-
-```powershell
-.\\obj_dir\\Vtb_aether_alu_lane.exe
-```
-
-Expected successful testbench message:
-
-```text
-PASS: AETHER ALU Lane v0.1
-```
-
-This expected message is not evidence that the test has already been run. Record the actual tool version, command, output, and date after executing it.
-
-## Next milestone
-
-After the ALU passes simulation:
-1. Add a registered execution stage.
-2. Define a minimal AETHER instruction encoding document.
-3. Add a small register file.
-4. Build a single-lane execution unit.
-5. Expand to a small parallel execution group (initially 4 lanes).
+| Tool | Role | Current evidence |
+|---|---|---|
+| SystemVerilog | RTL design | In use |
+| Verilator | Simulation and lint exploration | CI simulation in use |
+| Yosys | Logic synthesis | Planned; not yet run |
+| SKY130 PDK | Initial ASIC research platform | Selected for investigation; setup not verified |
+| OpenROAD | Physical design | Planned |
+| KLayout | Layout inspection | Planned |
+| SPICE | Transistor-level simulation | Planned |
 
 ## Long-term direction
 
-The long-term goal is to investigate a custom PCIe graphics card. That requires much more than an ALU: a complete graphics architecture, memory subsystem, physical interface, firmware, compiler, drivers, validation, and a realistic software compatibility strategy. No performance or game-compatibility claims are made at this stage.
+The long-term ambition is to investigate an original GPU architecture and, if technically and financially feasible, a custom PCIe graphics card. This requires a complete graphics and compute architecture, parallel scheduling, memory hierarchy, external memory interface, physical interface, firmware, compiler, drivers, board design, and extensive validation.
+
+No GPU performance, game compatibility, FPGA operation, ASIC fabrication, or silicon measurement claims are made at this stage.
