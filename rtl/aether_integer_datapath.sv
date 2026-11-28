@@ -27,6 +27,7 @@ module aether_integer_datapath (
     logic [3:0]  alu_opcode;
     logic        alu_result_valid;
     logic        alu_illegal_op;
+    logic        decoder_illegal;
     logic        register_write_enable;
     logic [4:0]  register_write_addr;
     logic [31:0] register_write_data;
@@ -34,7 +35,7 @@ module aether_integer_datapath (
     aether_instruction_decoder u_decoder (
         .instruction            (instruction),
         .instruction_valid      (instruction_valid),
-        .illegal_instruction    (illegal_instruction),
+        .illegal_instruction    (decoder_illegal),
         .register_write_enable (decoded_write_enable),
         .destination_register  (rd),
         .source_register_a     (rs1),
@@ -65,12 +66,7 @@ module aether_integer_datapath (
     );
 
     assign execution_valid = instruction_valid && alu_result_valid;
-    assign illegal_instruction = illegal_instruction_internal;
-    logic illegal_instruction_internal;
-    assign illegal_instruction_internal = decoder_illegal | alu_illegal_op;
-    logic decoder_illegal;
-    // Keep decoder status separate from the combined public status.
-    // This alias is driven by the decoder instance below through a local net.
+    assign illegal_instruction = decoder_illegal | alu_illegal_op;
 
     always_comb begin
         if (debug_write_enable) begin
