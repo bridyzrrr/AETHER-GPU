@@ -374,7 +374,7 @@ Repository files:
 
 The first integrated path connects instruction decode, two register-file read ports, the ALU, and synchronous register writeback. A dedicated debug write port is included for early bring-up and verification and currently has priority over architectural writeback.
 
-**Evidence status:** RTL, testbench, and specification are committed. The integrated testbench has been added to GitHub Actions; run 46167787768 is the latest workflow and must complete successfully before this block is marked verified.
+**Evidence status:** RTL, testbench, and specification passed the integrated Verilator workflow in GitHub Actions run 46167787768.
 
 ## 22. Current RTL Verification Matrix
 
@@ -387,3 +387,32 @@ The first integrated path connects instruction decode, two register-file read po
 | Minimal Integer Datapath | Implemented | Pending latest CI run |
 
 Latest integrated workflow: https://github.com/bridyzrrr/AETHER-GPU/actions/runs/46167787768
+
+
+## 23. AETHER Four-lane SIMD ALU v0.1
+
+Repository files:
+- `rtl/aether_simd4_alu.sv`
+- `verification/tb_aether_simd4_alu.sv`
+- `docs/architecture/SIMD4_ALU_V0_1.md`
+
+Four scalar ALUs are instantiated in parallel with a shared opcode and independent operands and lane enables. The design supports a four-bit execution mask and per-lane valid/illegal status.
+
+**Evidence status:** RTL, testbench, and specification are committed. A dedicated Verilator build/run step has been added to CI. The latest SIMD-enabled workflow must pass before this block is marked verified.
+
+## 24. Updated RTL Verification Matrix
+
+| Block | Directed Verilator CI |
+|---|---|
+| ALU Lane | Passed |
+| Registered Execution Stage | Passed |
+| Register File | Passed |
+| Instruction Decoder | Passed |
+| Minimal Integer Datapath | Passed |
+| Four-lane SIMD ALU | Pending latest CI |
+
+The integrated integer datapath passed in GitHub Actions run 46167787768:
+https://github.com/bridyzrrr/AETHER-GPU/actions/runs/46167787768
+
+Latest SIMD-enabled workflow:
+https://github.com/bridyzrrr/AETHER-GPU/actions
