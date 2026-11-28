@@ -43,6 +43,15 @@ The first editable card-level mechanical concept is available as an OpenSCAD par
 
 This is a visual/mechanical envelope with placeholder package, memory, power, connector, and cooling geometry. It is not a validated PCB, electrical design, thermal solution, or manufacturing package. See the specification before using any dimensions.
 
+## AETHER-ET1 package concept
+
+A separate editable package-stack model has been added:
+
+- [AETHER-ET1 package concept — OpenSCAD source](cad/openscad/aether_et1_package_v0_1.scad)
+- [Package concept specification and open decisions](docs/packaging/AETHER_ET1_PACKAGE_CONCEPT_V0_1.md)
+
+The die, substrate, lid, and illustrative solder-ball field are placeholders. No signal-to-ball assignment exists yet; package selection must follow the chip-level I/O definition and a compatible fabrication / assembly route.
+
 ## Repository layout
 
 - `rtl/` — synthesizable SystemVerilog design sources.
