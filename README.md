@@ -62,6 +62,11 @@ The current integer datapath is now exposed through a dedicated logical top-leve
 
 This is a testable RTL boundary, not a physical pad ring or complete GPU. Package balls remain unassigned until the physical I/O architecture and implementation flow are defined.
 
+## Electrical and system architecture
+
+- [AETHER-ET1 power architecture v0.1](docs/electrical/AETHER_ET1_POWER_ARCHITECTURE_V0_1.md) — conceptual power tree, sequencing, and verification gates; no released rail values yet.
+- [AETHER-GPU system partition v0.1](docs/architecture/AETHER_GPU_SYSTEM_PARTITION_V0_1.md) — separates the RTL demonstrator, physical prototype, and long-term graphics card.
+
 ## Repository layout
 
 - `rtl/` — synthesizable SystemVerilog design sources.
