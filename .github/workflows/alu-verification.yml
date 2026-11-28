@@ -76,3 +76,17 @@ jobs:
 
       - name: Run instruction-decoder testbench
         run: ./obj_decode_dir/Vtb_aether_instruction_decoder
+
+      - name: Build integrated integer-datapath testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_datapath_dir \
+            --top-module tb_aether_integer_datapath \
+            rtl/aether_alu_lane.sv \
+            rtl/aether_register_file.sv \
+            rtl/aether_instruction_decoder.sv \
+            rtl/aether_integer_datapath.sv \
+            verification/tb_aether_integer_datapath.sv
+
+      - name: Run integrated integer-datapath testbench
+        run: ./obj_datapath_dir/Vtb_aether_integer_datapath
