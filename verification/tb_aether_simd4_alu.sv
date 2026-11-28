@@ -29,7 +29,7 @@ module tb_aether_simd4_alu;
         operand_a = {32'hFFFF_0000, 32'hAAAA_5555, 32'h1234_5678, 32'h0F0F_0F0F};
         operand_b = {32'h00FF_00FF, 32'hFFFF_0000, 32'hFFFF_0000, 32'h3333_3333};
         #1;
-        if (result !== {32'hFF00_00FF, 32'h5555_5555, 32'hEDCB_A678, 32'h3C3C_3C3C})
+        if (result !== {32'hFF00_00FF, 32'h5555_5555, 32'hEDCB_5678, 32'h3C3C_3C3C})
             $fatal(1, "FAIL: parallel XOR");
 
         // Mask off lanes 1 and 3; disabled lanes return invalid and zero.
