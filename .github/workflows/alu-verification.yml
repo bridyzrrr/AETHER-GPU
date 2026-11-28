@@ -42,3 +42,15 @@ jobs:
 
       - name: Run ALU testbench
         run: ./obj_dir/Vtb_aether_alu_lane
+
+      - name: Build registered execution-stage testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_exec_dir \
+            --top-module tb_aether_execution_stage \
+            rtl/aether_alu_lane.sv \
+            rtl/aether_execution_stage.sv \
+            verification/tb_aether_execution_stage.sv
+
+      - name: Run registered execution-stage testbench
+        run: ./obj_exec_dir/Vtb_aether_execution_stage
