@@ -54,3 +54,14 @@ jobs:
 
       - name: Run registered execution-stage testbench
         run: ./obj_exec_dir/Vtb_aether_execution_stage
+
+      - name: Build register-file testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_rf_dir \
+            --top-module tb_aether_register_file \
+            rtl/aether_register_file.sv \
+            verification/tb_aether_register_file.sv
+
+      - name: Run register-file testbench
+        run: ./obj_rf_dir/Vtb_aether_register_file
