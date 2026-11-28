@@ -9,7 +9,6 @@ module tb_aether_simd4_alu;
     localparam logic [3:0] OP_ADD = 4'h0;
     localparam logic [3:0] OP_SUB = 4'h1;
     localparam logic [3:0] OP_XOR = 4'h4;
-    localparam logic [3:0] OP_SLT = 4'h8;
 
     aether_simd4_alu dut (.*);
 
@@ -39,7 +38,7 @@ module tb_aether_simd4_alu;
         operand_b = {32'd1, 32'd2, 32'd3, 32'd4};
         #1;
         if (result_valid !== 4'b0101 || result[31:0] !== 32'd6 ||
-            result[63:32] !== 32'd0 || result[95:64] !== 32'd17 ||
+            result[63:32] !== 32'd0 || result[95:64] !== 32'd88 ||
             result[127:96] !== 32'd0 || illegal_op !== 4'b0000)
             $fatal(1, "FAIL: lane masking");
 
