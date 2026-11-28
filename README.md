@@ -52,6 +52,16 @@ A separate editable package-stack model has been added:
 
 The die, substrate, lid, and illustrative solder-ball field are placeholders. No signal-to-ball assignment exists yet; package selection must follow the chip-level I/O definition and a compatible fabrication / assembly route.
 
+## AETHER-ET1 logical chip top
+
+The current integer datapath is now exposed through a dedicated logical top-level wrapper:
+
+- [RTL top module](rtl/aether_et1_top.sv)
+- [Top-level verification testbench](verification/tb_aether_et1_top.sv)
+- [Logical interface specification and physical-design limitations](docs/architecture/AETHER_ET1_LOGICAL_TOP_V0_1.md)
+
+This is a testable RTL boundary, not a physical pad ring or complete GPU. Package balls remain unassigned until the physical I/O architecture and implementation flow are defined.
+
 ## Repository layout
 
 - `rtl/` — synthesizable SystemVerilog design sources.
