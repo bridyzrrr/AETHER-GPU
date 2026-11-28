@@ -17,7 +17,7 @@ The following blocks have passed directed self-checking simulation in GitHub Act
 | Register File v0.1 | 32 x 32-bit, 2 read ports, 1 write port; x0 hardwired zero | CI passed |
 | Instruction Decoder v0.1 | Draft 32-bit register-register ALU decoder | CI passed |
 
-The integrated Minimal Integer Datapath v0.1 connects the decoder, register file, and ALU. Its testbench is now included in CI and is awaiting the latest workflow result.
+The integrated Minimal Integer Datapath v0.1 connects the decoder, register file, and ALU; its directed testbench has passed in CI. A four-lane SIMD ALU has also been implemented and its dedicated CI test is pending.
 
 **Latest verification workflow:**  
 https://github.com/bridyzrrr/AETHER-GPU/actions
@@ -31,6 +31,7 @@ A passed directed simulation is evidence of the tested behavior only. It is not 
 - [Register File v0.1](docs/architecture/REGISTER_FILE_V0_1.md)
 - [Instruction Encoding v0.1 — experimental draft](docs/architecture/INSTRUCTION_ENCODING_V0_1.md)
 - [Minimal Integer Datapath v0.1](docs/architecture/INTEGER_DATAPATH_V0_1.md)
+- [Four-lane SIMD ALU v0.1](docs/architecture/SIMD4_ALU_V0_1.md)
 - [Project status and engineering evidence](docs/PROJECT_STATUS.md)
 
 ## Repository layout
