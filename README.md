@@ -34,6 +34,15 @@ A passed directed simulation is evidence of the tested behavior only. It is not 
 - [Four-lane SIMD ALU v0.1](docs/architecture/SIMD4_ALU_V0_1.md)
 - [Project status and engineering evidence](docs/PROJECT_STATUS.md)
 
+## Mechanical concept model
+
+The first editable card-level mechanical concept is available as an OpenSCAD parametric model:
+
+- [AETHER-GPU Mechanical Concept v0.1 — OpenSCAD source](cad/openscad/aether_gpu_mechanical_v0_1.scad)
+- [Mechanical concept specification and limitations](docs/mechanical/AETHER_GPU_MECHANICAL_CONCEPT_V0_1.md)
+
+This is a visual/mechanical envelope with placeholder package, memory, power, connector, and cooling geometry. It is not a validated PCB, electrical design, thermal solution, or manufacturing package. See the specification before using any dimensions.
+
 ## Repository layout
 
 - `rtl/` — synthesizable SystemVerilog design sources.
