@@ -102,3 +102,18 @@ jobs:
 
       - name: Run four-lane SIMD ALU testbench
         run: ./obj_simd4_dir/Vtb_aether_simd4_alu
+
+      - name: Build AETHER-ET1 logical-top testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_et1_top_dir \
+            --top-module tb_aether_et1_top \
+            rtl/aether_alu_lane.sv \
+            rtl/aether_register_file.sv \
+            rtl/aether_instruction_decoder.sv \
+            rtl/aether_integer_datapath.sv \
+            rtl/aether_et1_top.sv \
+            verification/tb_aether_et1_top.sv
+
+      - name: Run AETHER-ET1 logical-top testbench
+        run: ./obj_et1_top_dir/Vtb_aether_et1_top
