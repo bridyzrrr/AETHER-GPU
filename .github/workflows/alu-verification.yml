@@ -65,3 +65,14 @@ jobs:
 
       - name: Run register-file testbench
         run: ./obj_rf_dir/Vtb_aether_register_file
+
+      - name: Build instruction-decoder testbench
+        run: |
+          verilator --binary --timing -Wall --Wno-fatal \
+            --Mdir obj_decode_dir \
+            --top-module tb_aether_instruction_decoder \
+            rtl/aether_instruction_decoder.sv \
+            verification/tb_aether_instruction_decoder.sv
+
+      - name: Run instruction-decoder testbench
+        run: ./obj_decode_dir/Vtb_aether_instruction_decoder
